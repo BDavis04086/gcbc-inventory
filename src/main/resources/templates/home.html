@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/defaultTemplate}">
+<head>
+    <title>Home - GCBC Inventory Manager</title>
+    <style>
+        .welcome-container {
+            max-width: 600px;
+            margin: 5rem auto;
+            padding: 3rem;
+            background: #F3EFF8;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #1E1130;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-family: 'DM Sans', sans-serif;
+            color: #7A6A8C;
+            margin-bottom: 2rem;
+        }
+
+        .btn-custom {
+            display: block;
+            margin: 0 auto 12px auto;
+            max-width: 220px;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            text-decoration: none;
+        }
+
+        .btn-primary-custom {
+            background: #1E1130;
+            color: #F3EFF8;
+        }
+
+        .btn-secondary-custom {
+            background: #9B5FC0;
+            color: #F3EFF8;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="welcome-container">
+            <h1>GCBC Inventory Manager</h1>
+            <p>Welcome to the Grand Canyon Beverage Company Enterprise Asset and Inventory Management System. Please sign in or register to manage your stock.</p>
+            <div>
+                <a th:href="@{/login}" class="btn-custom btn-primary-custom">Sign In</a>
+                <a th:href="@{/register}" class="btn-custom btn-secondary-custom">Create Account</a>
+                <a th:href="@{/product}" class="btn-custom btn-secondary-custom">View Products</a>
+                <a th:href="@{/product/create}" class="btn-custom btn-primary-custom">Add Product</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

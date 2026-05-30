@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<!-- saved from url=(0056)file:///Users/bry4sen/Downloads/createProduct%20(1).html -->
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{layouts/defaultTemplate}"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <title>Add Product – GCBC</title>
+  <style>
+    :root {
+      --bg: #1E1130; --card: #F3EFF8; --purple: #5B3A82;
+      --accent: #9B5FC0; --foam: #E4D9F0; --muted: #7A6A8C;
+    }
+    .card {
+      max-width: 500px; margin: 3rem auto; padding: 36px;
+      background: var(--card); border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+      font-family: 'DM Sans', sans-serif;
+    }
+    h2 { font-family: 'Playfair Display', serif; font-size: 22px; color: var(--bg); margin-bottom: 20px; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: bold; color: var(--purple); margin-bottom: 5px; text-transform: uppercase; }
+    input, select {
+      width: 100%; padding: 10px 12px; border: 1.5px solid var(--foam);
+      border-radius: 7px; font-size: 14px; color: var(--bg);
+      background: #fff; outline: none;
+    }
+    input:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(155,95,192,0.12); }
+    input::placeholder { color: #bbb; }
+    .btn-row { display: flex; gap: 10px; margin-top: 8px; }
+    .btn { flex: 1; padding: 11px; border: none; border-radius: 7px; font-size: 14px; font-weight: 500; cursor: pointer; }
+    .btn-primary { background: var(--bg); color: var(--card); }
+    .btn-primary:hover { background: var(--purple); }
+    .btn-secondary { background: var(--foam); color: var(--purple); }
+    .btn-secondary:hover { background: #D8CCEC; }
+    .error { background: #FDE8E8; border: 1px solid #F5BCBC; color: #B94040; font-size: 13px; padding: 9px 12px; border-radius: 6px; margin-bottom: 14px; display: none; }
+  </style>
+</head>
+<body>
+  <div layout:fragment="content">
+    <div class="card">
+      <h2>📦 Add New Product</h2>
+
+      <div class="error" id="errorMsg"></div>
+
+      <form id="productForm" th:action="@{/product/create}" th:object="${productModel}" method="post" novalidate="">
+
+        <div class="field">
+          <label for="name">Product Name</label>
+          <input type="text" id="name" th:field="*{name}" placeholder="e.g. Ethiopian Dark Roast" required="">
+        </div>
+
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" th:field="*{category}" required="">
+            <option value="" disabled="" selected="">Select a category…</option>
+            <option value="Beans">Beans</option>
+            <option value="Syrups">Syrups</option>
+            <option value="Pastries">Pastries</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input type="number" id="quantity" th:field="*{quantity}" placeholder="0" min="0" required="">
+          </div>
+          <div class="field">
+            <label for="price">Price ($)</label>
+            <input type="number" id="price" th:field="*{price}" placeholder="0.00" min="0" step="0.01" required="">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="sku">SKU</label>
+          <input type="text" id="sku" th:field="*{sku}" placeholder="e.g. BEAN-ETH-001" required="">
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-secondary" onclick="window.history.back()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Add Product</button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <script th:inline="javascript">
+    document.getElementById('productForm').addEventListener('submit', function(e) {
+      const err = document.getElementById('errorMsg');
+      const name = document.getElementById('name').value.trim();
+      const category = document.getElementById('category').value;
+      const quantity = document.getElementById('quantity').value;
+      const price = document.getElementById('price').value;
+      const sku = document.getElementById('sku').value.trim();
+      err.style.display = 'none';
+      if (!name || !category || quantity === '' || price === '' || !sku) {
+        e.preventDefault();
+        err.textContent = 'Please fill in all fields.';
+        err.style.display = 'block';
+      }
+    });
+  </script>
+
+
+
+</body></html>

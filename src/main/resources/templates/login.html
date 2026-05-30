@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login – Brew HQ</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F5EFE0;
+      --espresso:#2A1A0E;
+      --roast:   #6B3A1F;
+      --caramel: #C07830;
+      --foam:    #EDE3CC;
+      --muted:   #8C7A68;
+      --error:   #B94040;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--espresso);
+      background-image:
+        radial-gradient(ellipse at 20% 50%, rgba(107,58,31,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(192,120,48,0.2) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 48px 44px 44px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+      animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--espresso);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(42,26,14,0.25);
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--espresso);
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--foam), transparent);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--roast);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--foam);
+      border-radius: 8px;
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      color: var(--espresso);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus {
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(192,120,48,0.12);
+    }
+
+    input::placeholder { color: #BDB3A5; }
+
+    .forgot {
+      text-align: right;
+      margin-top: -10px;
+      margin-bottom: 24px;
+    }
+
+    .forgot a {
+      font-size: 12.5px;
+      color: var(--caramel);
+      text-decoration: none;
+    }
+
+    .forgot a:hover { text-decoration: underline; }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--espresso);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.2px;
+    }
+
+    .btn:hover  { background: var(--roast); }
+    .btn:active { transform: scale(0.98); }
+
+    .error-msg {
+      background: #FDE8E8;
+      border: 1px solid #F5BCBC;
+      color: var(--error);
+      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: 7px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-link a {
+      color: var(--caramel);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">☕</div>
+      <h1>Brew HQ</h1>
+      <p>Inventory Manager</p>
+    </div>
+    <div class="divider"></div>
+
+    <h2>Welcome back</h2>
+    <p class="subtitle">Sign in to manage your inventory.</p>
+
+    <div class="error-msg" id="errorMsg">Invalid username or password. Please try again.</div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. barista_joe" autocomplete="username" required />
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required />
+      </div>
+
+      <div class="forgot"><a href="#">Forgot password?</a></div>
+
+      <button type="submit" class="btn">Sign In</button>
+    </form>
+
+    <p class="footer-link">Don't have an account? <a href="register.html">Register</a></p>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('errorMsg');
+
+      // Basic validation
+      if (!username || !password) {
+        errorMsg.textContent = 'Please fill in all fields.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // TODO: Replace with real authentication logic
+      errorMsg.style.display = 'none';
+      alert('Login submitted! Connect to your backend to authenticate.');
+    });
+  </script>
+</body>
+</html>

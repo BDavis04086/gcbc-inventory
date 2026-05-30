@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register – GCBC</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:   #F3EFF8;
+      --espresso:#1E1130;
+      --roast:   #5B3A82;
+      --caramel: #9B5FC0;
+      --foam:    #E4D9F0;
+      --muted:   #7A6A8C;
+      --error:   #B94040;
+      --success: #2E7D52;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--espresso);
+      background-image:
+        radial-gradient(ellipse at 80% 50%, rgba(91,58,130,0.45) 0%, transparent 60%),
+        radial-gradient(ellipse at 20% 80%, rgba(155,95,192,0.2) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Sans', sans-serif;
+      padding: 24px;
+    }
+
+    .card {
+      background: var(--cream);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 440px;
+      padding: 48px 44px 44px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.06);
+      animation: rise 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .logo-icon {
+      width: 52px;
+      height: 52px;
+      background: var(--espresso);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(30,17,48,0.25);
+    }
+
+    .logo h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: var(--espresso);
+      letter-spacing: -0.3px;
+    }
+
+    .logo p {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .divider {
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--foam), transparent);
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      color: var(--espresso);
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 28px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--roast);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--foam);
+      border-radius: 8px;
+      background: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14.5px;
+      color: var(--espresso);
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      appearance: none;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--caramel);
+      box-shadow: 0 0 0 3px rgba(192,120,48,0.12);
+    }
+
+    input.invalid {
+      border-color: var(--error);
+      box-shadow: 0 0 0 3px rgba(185,64,64,0.10);
+    }
+
+    input::placeholder { color: #BDB3A5; }
+
+    /* Password strength bar */
+    .strength-bar {
+      height: 4px;
+      background: var(--foam);
+      border-radius: 4px;
+      margin-top: 7px;
+      overflow: hidden;
+    }
+
+    .strength-fill {
+      height: 100%;
+      border-radius: 4px;
+      width: 0%;
+      transition: width 0.3s, background 0.3s;
+    }
+
+    .strength-label {
+      font-size: 11.5px;
+      margin-top: 4px;
+      color: var(--muted);
+    }
+
+    .error-msg {
+      background: #FDE8E8;
+      border: 1px solid #F5BCBC;
+      color: var(--error);
+      font-size: 13px;
+      padding: 10px 13px;
+      border-radius: 7px;
+      margin-bottom: 18px;
+      display: none;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 13px;
+      background: var(--espresso);
+      color: var(--cream);
+      border: none;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      letter-spacing: 0.2px;
+      margin-top: 4px;
+    }
+
+    .btn:hover  { background: var(--roast); }
+    .btn:active { transform: scale(0.98); }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .footer-link a {
+      color: var(--caramel);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .footer-link a:hover { text-decoration: underline; }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <div class="logo-icon">☕</div>
+      <h1>GCBC</h1>
+      <p>Inventory Manager</p>
+    </div>
+    <div class="divider"></div>
+
+    <h2>Create account</h2>
+    <p class="subtitle">Set up your staff account to get started.</p>
+
+    <div class="error-msg" id="errorMsg"></div>
+
+    <form id="registerForm" novalidate>
+
+      <div class="row">
+        <div class="field">
+          <label for="firstName">First Name</label>
+          <input type="text" id="firstName" name="firstName" placeholder="Jane" autocomplete="given-name" required />
+        </div>
+        <div class="field">
+          <label for="lastName">Last Name</label>
+          <input type="text" id="lastName" name="lastName" placeholder="Doe" autocomplete="family-name" required />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" placeholder="e.g. barista_jane" autocomplete="username" required />
+        <p class="field-hint">Used to log in. No spaces allowed.</p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="jane@brewshop.com" autocomplete="email" required />
+      </div>
+
+      <div class="field">
+        <label for="role">Role</label>
+        <select id="role" name="role" required>
+          <option value="" disabled selected>Select a role…</option>
+          <option value="manager">Manager</option>
+          <option value="barista">Barista</option>
+          <option value="admin">Admin</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="new-password" required />
+        <div class="strength-bar"><div class="strength-fill" id="strengthFill"></div></div>
+        <p class="strength-label" id="strengthLabel">Enter a password</p>
+      </div>
+
+      <div class="field">
+        <label for="confirmPassword">Confirm Password</label>
+        <input type="password" id="confirmPassword" name="confirmPassword" placeholder="••••••••" autocomplete="new-password" required />
+      </div>
+
+      <button type="submit" class="btn">Create Account</button>
+    </form>
+
+    <p class="footer-link">Already have an account? <a href="login.html">Sign in</a></p>
+  </div>
+
+  <script>
+    // Password strength meter
+    const pwInput = document.getElementById('password');
+    const strengthFill = document.getElementById('strengthFill');
+    const strengthLabel = document.getElementById('strengthLabel');
+
+    pwInput.addEventListener('input', function() {
+      const val = this.value;
+      let score = 0;
+      if (val.length >= 8)              score++;
+      if (/[A-Z]/.test(val))            score++;
+      if (/[0-9]/.test(val))            score++;
+      if (/[^A-Za-z0-9]/.test(val))     score++;
+
+      const levels = [
+        { pct: '0%',   color: 'transparent',  text: 'Enter a password' },
+        { pct: '25%',  color: '#E05252',       text: 'Weak' },
+        { pct: '50%',  color: '#E0952E',       text: 'Fair' },
+        { pct: '75%',  color: '#D4B800',       text: 'Good' },
+        { pct: '100%', color: '#2E9E60',       text: 'Strong' },
+      ];
+
+      const level = val.length === 0 ? levels[0] : levels[score];
+      strengthFill.style.width     = level.pct;
+      strengthFill.style.background = level.color;
+      strengthLabel.textContent    = level.text;
+      strengthLabel.style.color    = level.color === 'transparent' ? '#8C7A68' : level.color;
+    });
+
+    // Form submission
+    document.getElementById('registerForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const errorMsg = document.getElementById('errorMsg');
+      errorMsg.style.display = 'none';
+
+      const firstName       = document.getElementById('firstName').value.trim();
+      const lastName        = document.getElementById('lastName').value.trim();
+      const username        = document.getElementById('username').value.trim();
+      const email           = document.getElementById('email').value.trim();
+      const role            = document.getElementById('role').value;
+      const password        = document.getElementById('password').value;
+      const confirmPassword = document.getElementById('confirmPassword').value;
+
+      // Validation
+      if (!firstName || !lastName || !username || !email || !role || !password || !confirmPassword) {
+        errorMsg.textContent = 'Please fill in all fields.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (/\s/.test(username)) {
+        errorMsg.textContent = 'Username cannot contain spaces.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        errorMsg.textContent = 'Please enter a valid email address.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (password.length < 8) {
+        errorMsg.textContent = 'Password must be at least 8 characters.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorMsg.textContent = 'Passwords do not match.';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      // TODO: Replace with real registration logic (API call to backend)
+      alert('Account created! Connect to your backend to save this user.');
+    });
+  </script>
+</body>
+</html>
